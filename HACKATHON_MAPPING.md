@@ -2,7 +2,7 @@
 
 **Event:** Bitget AI Base Camp Hackathon S2 — *Build What Trades Next*  
 **Official handbook:** https://bitget-ai.gitbook.io/bitgetai_hackathons2  
-**Deadline:** 2026-09-21 23:59 UTC+8  
+**Deadline:** 2026-09-27 23:59 UTC+8  
 **Primary submission:** Agentic Trading → Event-Driven Agent  
 **One project. Three visible capabilities. One prize form.**
 
@@ -65,7 +65,7 @@ Handbook scoring: **50% quantitative + 50% judge**.
 | Bitget Demo (`paptrading: 1`) | Paper execution |
 | Agent Hub / `bitget-agent-sdk` | Not a dependency — we call UTA v3 REST directly so every request is inspectable. The SDK can wrap this later without changing the desk. |
 | `bitget-signal` skills | Perception inspiration; we reimplement research with cited sources so the desk is inspectable without MCP |
-| Playbook | Not required for Agentic Trading |
+| Playbook (GetAgent Cloud) | Hybrid track entry: `playbooks/aether-nvda-trend-momentum` — a deterministic NVDAUSDT trend-momentum Playbook authored, locally validated, uploaded, and sandbox-backtested on real Bitget US-stock-perp candles. Complements the custom desk with the official author→validate→upload→backtest→confirm→publish toolchain. |
 | OpenAI / Anthropic (`OPENAI_API_KEY` or `ANTHROPIC_API_KEY`) | Elders + NL desk. Deterministic fallback if no provider key |
 
 ## Submission checklist (disqualifiers)

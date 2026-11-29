@@ -1,0 +1,94 @@
+name: aether-nvda-trend-momentum
+display_name: "AetherAI NVDA Trend-Momentum"
+version: "0.1.0"
+description: "Trend-and-momentum strategy on NVDA perpetual futures with volatility-based stops and a reward-to-risk target."
+long_description: |
+  AetherAI is a disciplined trend-and-momentum strategy on a single US-stock
+  perpetual, designed for subscribers who want a transparent, rules-based
+  signal rather than an opaque black-box model. Its objective is to capture
+  the sustained middle portion of a directional move while standing aside
+  when the tape is indecisive. The core thesis is that durable trends leave a
+  readable footprint: a shorter-horizon average leads a medium-horizon
+  average, and both agree with a slower context average that describes the
+  prevailing regime. Only when these horizons align does the strategy treat
+  conditions as tradable; when they disagree, it prefers to wait.
+
+  Entry decisions require regime agreement plus a fresh momentum trigger. The
+  strategy opens a long position when the faster average crosses above the
+  slower one while the broader context confirms an upward regime, and it opens
+  a short position on the mirror condition in a confirmed downward regime. It
+  does not fade extremes, pyramid into a winner, or anticipate a cross before
+  it happens; it accepts a little lateness in exchange for cleaner
+  confirmation, and it holds only one position at a time.
+
+  Exits are governed by a volatility-aware risk frame rather than hope. On
+  every entry the strategy places a protective stop a measured multiple of
+  recent volatility away, and sets a take-profit target at a reward-to-risk
+  multiple of that same distance. A position is closed when the stop is
+  touched, when the target is reached, or when the trend inverts and
+  conviction fades, whichever comes first.
+
+  Subscribers may tune two levers. Leverage scales both gains and drawdown
+  together; raising it does not make the strategy more selective, it only
+  sizes exposure larger, and it is capped to keep risk bounded. Margin budget
+  is the per-strategy capital cap the platform sizes orders against and uses
+  as the denominator for reported return.
+
+  The strategy underperforms in choppy, range-bound conditions where the
+  averages flip repeatedly without committing, producing a string of whipsaw
+  losses. Gaps around major catalysts and thin liquidity can widen slippage
+  and deepen drawdown. Past backtest performance is not a guarantee of live
+  results, and live execution pays fees and slippage that erode edge;
+  subscribe only if this trend-following risk profile suits you.
+
+market_type: contract
+trading_symbols: ["NVDAUSDT"]
+tags: ["trend", "momentum", "nvda", "contract", "rwa", "us-stock"]
+
+decision_mode: deterministic
+backtest_support: full
+runtime_profile: deterministic
+execution_mode: follow_trade
+follow_trade_supported: true
+
+strategy_config:
+  trading_symbols: ["NVDAUSDT"]
+  fast_period: 12
+  slow_period: 26
+  trend_period: 50
+  atr_period: 14
+  atr_stop_mult: 2.0
+  reward_risk: 1.5
+  leverage: 3
+  margin_budget: "1000"
+
+user_config_schema:
+  trading_symbols:
+    type: array
+    item_type: string
+    default: ["NVDAUSDT"]
+    options: ["NVDAUSDT", "AAPLUSDT", "TSLAUSDT"]
+    aliases:
+      nvda: NVDAUSDT
+      nvidia: NVDAUSDT
+      aapl: AAPLUSDT
+      apple: AAPLUSDT
+      tsla: TSLAUSDT
+      tesla: TSLAUSDT
+    min_items: 1
+    max_items: 1
+    label: "Trading symbol"
+  leverage:
+    type: integer
+    default: 3
+    min: 1
+    max: 5
+    aliases:
+      3x: 3
+      5x: 5
+    label: "Leverage (capped at 5x)"
+  margin_budget:
+    type: string
+    default: "1000"
+    pattern: "^[0-9]+(\\.[0-9]+)?$"
+    label: "Margin budget USDT"

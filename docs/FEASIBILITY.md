@@ -7,7 +7,7 @@ Researched 2026-09-09 against official Bitget S2 handbook, UTA v3 docs, Agent Hu
 - Handbook: https://bitget-ai.gitbook.io/bitgetai_hackathons2
 - Landing: https://www.bitget.com/activity-hub/hackathon
 - Submit: https://forms.gle/GyWZCMCPocgJdJon6
-- Window: 2026-09-03 → **2026-09-21 23:59 UTC+8**
+- Window: 2026-09-03 → **2026-09-27 23:59 UTC+8**
 - Valid entry: form description + accessible demo + X post `#BitgetHackathon` `@Bitget_AI`
 - Max two **independent** projects / themes
 - Agentic Trading requires runnable demo + event→decision→execution + paper log (recommended ≥2 weeks of competition-period running)

@@ -1,0 +1,54 @@
+venue:
+  name: BITGET
+  account_type: MARGIN
+  oms_type: NETTING
+  starting_balances:
+    - amount: 100000
+      currency: USDT
+
+strategy:
+  module: strategy
+  class: AetherTrendStrategy
+  config_class: AetherTrendStrategyConfig
+  config:
+    order_id_tag: "001"
+    fast_period: 12
+    slow_period: 26
+    trend_period: 50
+    atr_period: 14
+    atr_stop_mult: 2.0
+    reward_risk: 1.5
+    leverage: 3
+    margin_budget: "1000"
+
+# Full-history replay. This window tightly brackets the ENTIRE real NVDAUSDT
+# perpetual series. The instrument is a recently-listed US-stock perp whose
+# Bitget data begins 2026-07-03 and runs to the present (~2160 hourly bars,
+# continuous — the perp trades 24/7, so there are no session gaps). start/end
+# sit at/just past those real bounds so the platform's managed replay engine
+# fetches and replays EVERY real bar that exists — the same complete history
+# main.py assembles for its own signal replay — so signal_output and the
+# persisted metrics card agree. It is deliberately NOT a flattering sub-window:
+# a later start would be cherry-picking. It is NOT widened into the pre-listing
+# or future void either: the managed engine fetches klines over exactly this
+# range, and an anchor outside the data returns no rows (an empty-window error).
+# The curve begins at the first REAL bar (no forward-filled padding).
+execution:
+  start: "2026-07-03T00:00:00Z"
+  end: "2026-10-02T00:00:00Z"
+
+instrument:
+  id: NVDAUSDT.BITGET
+  kind: perpetual
+  raw_symbol: NVDAUSDT
+  base_currency: NVDA
+  quote_currency: USDT
+  settlement_currency: USDT
+  price_precision: 2
+  size_precision: 2
+  price_increment: "0.01"
+  size_increment: "0.01"
+  lot_size: "0.01"
+  maker_fee: "0.0002"
+  taker_fee: "0.0006"
+  bar_type: NVDAUSDT.BITGET-1-HOUR-LAST-EXTERNAL

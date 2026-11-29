@@ -74,18 +74,23 @@ export default function Page() {
     <main className="app">
       <header className="top">
         <div className="brand">
-          <h1>AETHERAI</h1>
+          <h1>AetherAI</h1>
           <p>Research → Observe → Debate → Risk-check → Execute. Bitget S2 Agentic Trading desk.</p>
         </div>
-        <div>
-          <span className={`badge ${mode === "LIVE" ? "live" : "paper"}`}>{mode} MODE</span>
-          <span className={`badge ${desk?.kill?.tripped ? "live" : "paper"}`}>{desk?.kill?.tripped ? "KILL TRIPPED" : "KILL CLEAR"}</span>
-          <span className="badge">{run?.session?.label ?? "SESSION n/a"}</span>
+        <div className="badges">
+          <span className={`badge ${mode === "LIVE" ? "live" : "paper"}`}>{mode} Mode</span>
+          <span className={`badge ${desk?.kill?.tripped ? "live" : "paper"}`}>{desk?.kill?.tripped ? "Kill tripped" : "Kill clear"}</span>
+          <span className="badge">{run?.session?.label ?? "Session n/a"}</span>
         </div>
       </header>
 
       <div className="row">
-        <input value={symbol} onChange={(e) => setSymbol(e.target.value.toUpperCase())} />
+        <input
+          value={symbol}
+          onChange={(e) => setSymbol(e.target.value.toUpperCase())}
+          placeholder="Symbol — e.g. NVDAUSDT"
+          aria-label="Symbol"
+        />
         <button disabled={busy} onClick={() => analyze(false)}>{busy ? "Running…" : "Analyze"}</button>
         {error ? <span className="fail">{error}</span> : null}
       </div>
